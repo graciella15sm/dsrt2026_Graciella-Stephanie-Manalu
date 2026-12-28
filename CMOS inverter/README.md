@@ -45,12 +45,11 @@ Untuk mengompensasi perbedaan mobilitas elektron pada NMOS ($\mu_n$) dan *hole* 
 <p align="center">
   <img width="520" height="242" alt="cmos inverter_code_TT MODELS" src="https://github.com/user-attachments/assets/57a513fe-f93b-4eff-af96-53b27f1bca5a" />
   <br>
-  <em>Konfigurasi Pustaka Model Sudut Proses TT (`Typical-Typical`)</em>
+  <em>Konfigurasi Pustaka Model Sudut Proses TT (Typical-Typical)</em>
 </p>
 
 ## Konfigurasi Simulasi (Ngspice)
-
-Simulasi dilakukan pada sudut proses nominal **TT (*Typical-Typical*)** di suhu $27^\circ\text{C}$ dengan variasi *mismatch* lokal dinonaktifkan (`mc_mm_switch=0`). Analisis yang dijalankan adalah **DC Sweep** pada tegangan input ($V_2$) dari $0\text{ V}$ hingga $1.8\text{ V}$ dengan langkah $0.01\text{ V}$ (menghasilkan 181 titik data) serta perhitungan titik kerja DC (`op`).
+Simulasi dilakukan pada sudut proses nominal **TT (*Typical-Typical*)** di suhu $27^\circ\text{C}$ dengan variasi *mismatch* lokal dinonaktifkan (`mc_mm_switch=0`). Pada simulasi ini, dijalankan analisis ***DC Sweep*** pada tegangan *input* ($V_2$) dari $0\text{ V}$ hingga $1.8\text{ V}$ dengan langkah/*step* $0.01\text{ V}$ (menghasilkan 181 titik data) serta perhitungan titik kerja/*operating point* DC (`op`).
 
 ```spice
 .option wnflag=0
@@ -61,3 +60,37 @@ dc v2 0 1.8 0.01
 plot in out
 op
 .endc
+```
+<div align="center">
+  <img width="237" height="218" alt="cmos inverter_code_spice" src="https://github.com/user-attachments/assets/620049d2-1ae9-4257-935e-8454f17ac940" />
+  <br>
+  <em>Blok Kontrol Simulasi dengan SPICE</em>
+</div>
+
+## Hasil Simulasi ***DC Sweep*** dan Analisis VTC
+Simulasi *DC sweep* berjalan tanpa galat dan menghasilkan kurva *Voltage Transfer Characteristic* (VTC) sebagai berikut.
+<p align="center">
+  <img width="413" height="368" alt="cmos inverter_xschem_graph only 3" src="https://github.com/user-attachments/assets/efd98de0-eab6-4277-9fb0-e9c85c1cf136" />
+  <br>
+  <em>Hasil Simulasi Rangkaian CMOS Inverter Standar</em>
+</p>
+
+*Kurva tegangan *input* (merah) dan *output* (biru) hasil *DC Sweep*
+
+**Ringkasan Daerah Operasi:**
+* **Logika Tinggi ($0\text{ V} \le V_{in} < 0.6\text{ V}$):** NMOS *cut-off*, PMOS linear $\rightarrow$ $V_{out} = V_{OH} = 1.8\text{ V}$
+* **Transisi Awal ($0.6\text{ V} \le V_{in} < 0.85\text{ V}$):** NMOS mulai saturasi, $V_{out}$ turun perlahan
+* ***Switching Threshold* ($V_{in} = V_{out} \approx 0.88 - 0.90\text{ V}$):** Kedua transistor berada di daerah saturasi, menghasilkan transisi yang sangat tajam tepat di sekitar $V_{DD}/2$
+* **Transisi Akhir ($0.90\text{ V} < V_{in} \le 1.2\text{ V}$):** PMOS menuju *cut-off*, NMOS linear $\rightarrow$ $V_{out}$ turun drastis mendekati $0\text{ V}$
+* **Logika Rendah ($1.2\text{ V} < V_{in} \le 1.8\text{ V}$):** PMOS *cut-off*, NMOS linear $\rightarrow$ $V_{out} = V_{OL} = 0.0\text{ V}$
+
+## Kesimpulan
+Rancangan skematik CMOS Inverter standar pada PDK SkyWater 130nm dengan dimensi $W_p/L_p = 24/0.15\text{ }\mu\text{m}$ dan $W_n/L_n = 8/0.15\text{ }\mu\text{m}$ berhasil bekerja secara ideal dengan karakteristik:
+* Ayunan tegangan penuh (*rail-to-rail*) dari $0\text{ V}$ hingga $1.8\text{ V}$
+* Transisi logika yang tajam
+* Titik *switching threshold* ($V_M$) yang simetris di sekitar $0.88\text{ V} - 0.90\text{ V}$ sehingga memberikan *noise margin* yang baik
+
+## Cara Menjalankan Proyek
+1. Pastikan lingkungan kerja **Xschem**, **Ngspice**, dan **SkyWater 130nm PDK** (`sky130A`) sudah terinstal.
+2. Buka file `CMOS_inverter.sch` menggunakan Xschem.
+3. Klik menu **Netlist** lalu **Simulate** untuk menjalankan analisis *DC Sweep* dan menampilkan grafik VTC di Ngspice.
