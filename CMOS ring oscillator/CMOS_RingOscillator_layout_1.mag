@@ -1,0 +1,52 @@
+magic
+tech sky130A
+timestamp 1797296706
+<< locali >>
+rect -130 255 770 275
+rect 740 115 775 125
+rect 45 95 135 115
+rect 225 95 315 115
+rect 405 95 495 115
+rect 585 95 675 115
+rect 740 95 745 115
+rect 765 95 775 115
+rect 740 85 775 95
+rect -130 -45 770 -25
+<< viali >>
+rect 745 95 765 115
+rect -75 75 -55 95
+<< metal1 >>
+rect -130 250 770 290
+rect -85 115 775 125
+rect -85 95 745 115
+rect 765 95 775 115
+rect -85 75 -75 95
+rect -55 85 775 95
+rect -55 75 -45 85
+rect -85 70 -45 75
+rect -130 -60 770 -20
+use CMOS_inverter_1  CMOS_inverter_1_0 /foss/designs/proyek_sky130
+timestamp 1797294373
+transform 1 0 -20 0 1 100
+box -110 -160 70 190
+use CMOS_inverter_1  CMOS_inverter_1_1
+timestamp 1797294373
+transform 1 0 160 0 1 100
+box -110 -160 70 190
+use CMOS_inverter_1  CMOS_inverter_1_2
+timestamp 1797294373
+transform 1 0 340 0 1 100
+box -110 -160 70 190
+use CMOS_inverter_1  CMOS_inverter_1_3
+timestamp 1797294373
+transform 1 0 520 0 1 100
+box -110 -160 70 190
+use CMOS_inverter_1  CMOS_inverter_1_4
+timestamp 1797294373
+transform 1 0 700 0 1 100
+box -110 -160 70 190
+<< labels >>
+rlabel metal1 -130 -45 -130 -45 7 VN
+rlabel metal1 775 105 775 105 3 OUT
+rlabel metal1 -130 265 -130 265 7 VP
+<< end >>

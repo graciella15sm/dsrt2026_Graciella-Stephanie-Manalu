@@ -1,0 +1,15 @@
+* NGSPICE file created from CMOS_RingOscillator_layout.ext - technology: sky130A
+
+.subckt CMOS_inverter_1 a_n180_n210# a_20_n210# a_n130_n60# w_n220_80#
+X0 a_20_n210# a_n130_n60# a_n180_n210# a_n180_n210# sky130_fd_pr__nfet_01v8 ad=0.175 pd=1.7 as=0.175 ps=1.7 w=0.5 l=0.15
+X1 a_20_n210# a_n130_n60# w_n220_80# w_n220_80# sky130_fd_pr__pfet_01v8 ad=0.175 pd=1.7 as=0.175 ps=1.7 w=0.5 l=0.15
+.ends
+
+.subckt CMOS_RingOscillator_layout VP OUT VN
+XCMOS_inverter_1_0 VN li_90_190# OUT VP CMOS_inverter_1
+XCMOS_inverter_1_1 VN li_450_190# li_90_190# VP CMOS_inverter_1
+XCMOS_inverter_1_2 VN li_810_190# li_450_190# VP CMOS_inverter_1
+XCMOS_inverter_1_3 VN li_1170_190# li_810_190# VP CMOS_inverter_1
+XCMOS_inverter_1_4 VN OUT li_1170_190# VP CMOS_inverter_1
+.ends
+

@@ -1,0 +1,74 @@
+** sch_path: /foss/designs/proyek_sky130/CMOS_RingsOscillator_postlayout_tb.sch
+**.subckt CMOS_RingsOscillator_postlayout_tb
+x1 net1 OUT GND CMOS_RingOscillator
+V1 net1 GND 1.8
+C1 OUT GND 1f
+**** begin user architecture code
+
+
+.option wnflag=1
+.option savecurrents
+.control
+save all
+tran 1p 10n
+plot out
+op
+.endc
+
+
+ .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+.param mc_mm_switch=0
+.param mc_pr_switch=1
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  /foss/designs/proyek_sky130/CMOS_RingOscillator.sym # of pins=3
+** sym_path: /foss/designs/proyek_sky130/CMOS_RingOscillator.sym
+** sch_path: /foss/designs/proyek_sky130/CMOS_RingOscillator.sch
+.subckt CMOS_RingOscillator VP OUT VN
+*.opin OUT
+*.iopin VP
+*.iopin VN
+x1 VP OUT net1 VN CMOSinv_postlayout
+x2 VP net1 net2 VN CMOSinv_postlayout
+x3 VP net2 net3 VN CMOSinv_postlayout
+x4 VP net3 net4 VN CMOSinv_postlayout
+x5 VP net4 OUT VN CMOSinv_postlayout
+
+C0 net4 OUT 0.15568f
+C1 net1 net2 0.05412f
+C2 net1 OUT 0.15826f
+C3 net3 net2 0.05412f
+C4 net4 VP 0.16279f
+C5 net3 OUT 0.11112f
+C6 net1 VP 0.16871f
+C7 OUT net2 0.11129f
+C8 net3 VP 0.16951f
+C9 net4 net3 0.05412f
+C10 VP net2 0.16951f
+C11 OUT VP 0.37638f
+C12 VP VN 2.03181f
+C13 OUT VN 0.78221f
+C14 net4 VN 0.38523f
+C15 net3 VN 0.363f
+C16 net2 VN 0.363f
+C17 net1 VN 0.3832f
+.ends
+
+
+* expanding   symbol:  /foss/designs/proyek_sky130/CMOSRingOscillator_inverter.sym # of pins=4
+** sym_path: /foss/designs/proyek_sky130/CMOSRingOscillator_inverter.sym
+** sch_path: /foss/designs/proyek_sky130/CMOSRingOscillator_inverter.sch
+.subckt CMOSinv_postlayout VP A Y VN
+*.ipin A
+*.opin Y
+*.iopin VP
+*.iopin VN
+X0 Y A VN VN sky130_fd_pr__nfet_01v8 ad=0.175 pd=1.7 as=0.175 ps=1.7 w=0.5 l=0.15
+X1 Y A VP VP sky130_fd_pr__pfet_01v8 ad=0.175 pd=1.7 as=0.175 ps=1.7 w=0.5 l=0.15
+.ends
+
+.GLOBAL GND
+.end
