@@ -1,0 +1,28 @@
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Xschem temporary & simulation outputs
+*.spice
+*.sim
+*.raw
+*.log
+*.out
+*.eps
+*.ps
+xschem.tcl
+xschemrc.bak
+simulation/
+simulations/
+
+# Ngspice outputs
+*.cir
+*.wrdata
+*.csv
+*.dat
+ngspice.log
