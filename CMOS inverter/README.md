@@ -1,5 +1,5 @@
-# Desain dan Simulasi Skematik CMOS Inverter Standar
-### Graciella Stephanie Manalu<br>5022241088<br>Divais Semikonduktor & Rangkaian Terintegrasi (kelas A)<br>Tugas Desain CMOS Inverter<br>Oktober 2026
+# Desain dan Simulasi Skematik CMOS Inverter
+### Graciella Stephanie Manalu<br>5022241088<br>Divais Semikonduktor & Rangkaian Terintegrasi (kelas A)<br>Tugas Desain Skematik CMOS Inverter<br>Oktober 2026
 Desain skematik dan hasil simulasi rangkaian **CMOS inverter standar** menggunakan **PDK SkyWater 130nm (`sky130A`)** pada *software* **Xschem** dan simulator **Ngspice**.
 
 ---
