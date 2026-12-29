@@ -5,7 +5,7 @@ Desain skematik dan hasil simulasi rangkaian **CMOS inverter standar** menggunak
 ---
 
 ## Deskripsi Proyek
-Rangkaian CMOS inverter ini terdiri dari dua transistor komplementer yang disusun secara seri antara catu daya positif ($V_{DD} = 1.8\text{ V}$) dan *ground* (GND):
+Rangkaian CMOS inverter standar ini terdiri dari dua transistor komplementer yang disusun secara seri antara catu daya positif ($V_{DD} = 1.8\text{ V}$) dan *ground* (GND):
 * **Pull-up Network (PMOS - M2):** menggunakan `pfet_01v8` yang terhubung ke $V_{DD}$
 * **Pull-down Network (NMOS - M1):** menggunakan `nfet_01v8` yang terhubung ke GND
 * Terminal *body/bulk* (B) masing-masing transistor dihubungkan langsung ke terminal *source* (S) untuk mencegah *body effect* dan *latch-up*.
