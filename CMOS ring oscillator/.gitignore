@@ -1,0 +1,37 @@
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+__pycache__/
+*.py[cod]
+
+# Generated SPICE netlists & extracted files (hapus baris *.spice jika ingin menyimpan netlist hasil extract)
+*.ext
+*.res.ext
+*.sim.ext
+*.spice.ext
+
+# Simulation waveforms, logs & temporary EDA outputs
+out_wave.txt
+*.raw
+*.sim
+*.log
+*.out
+*.cir
+*.wrdata
+*.csv
+*.dat
+*.eps
+*.ps
+*.lvs.report
+*.drc.report
+xschem.tcl
+xschemrc.bak
+*.tcl.bak
+*.magicrc.bak
+simulation/
+simulations/
